@@ -16,3 +16,24 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Força imagens e containers a respeitarem a tela do celular */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Oculta a lista do menu no celular para não quebrar o cabeçalho */
+@media (max-width: 768px) {
+  .nav-list {
+    display: none !important;
+  }
+}
+
+/* Garante o comportamento do menu em telas grandes */
+@media (min-width: 769px) {
+  .nav-list {
+    display: flex !important;
+    gap: 1.5rem;
+  }
+}
