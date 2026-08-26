@@ -62,29 +62,29 @@ function App() {
   }
 
   return (
-    <React.Fragment>
-      {/* Cabeçalho */}
-      <header className="header-container">
-        <div className="header-bg-laranja">
-          <div className="container mx-auto flex items-center justify-between">
-            {/* Logo Centralizada */}
-            <div className="logo-container">
-              <img src="/logo.png" alt="Logo" className="logo" />
-            </div>
-
-            {/* Menu de Navegação */}
-            <nav>
-              <ul className="nav-list">
-                <li><a href="#fotocabine" className="hover:text-white">A Fotcabine</a></li>
-                <li><a href="#sobre" className="hover:text-white">Sobre Nós</a></li>
-                <li><a href="#equipamentos" className="hover:text-white">Equipamentos</a></li>
-                <li><a href="#galeria" className="hover:text-white">Galeria</a></li>
-                <li><a href="#contato" className="hover:text-white">Contato</a></li>
-              </ul>
-            </nav>
+  <React.Fragment>
+    {/* Cabeçalho */}
+    <header className="header-container sticky top-0 z-50">
+      <div className="header-bg-laranja py-3 px-4">
+        <div className="container mx-auto flex items-center justify-between">
+          {/* Logo */}
+          <div className="logo-container">
+            <img src="/logo.png" alt="Logo" className="logo h-10 w-auto object-contain" />
           </div>
+
+          {/* Menu de Navegação - Escondido no Mobile (hidden), Visível no PC (md:flex) */}
+          <nav>
+            <ul className="nav-list hidden md:flex items-center space-x-6">
+              <li><a href="#fotocabine" className="hover:text-white transition-colors">A Fotcabine</a></li>
+              <li><a href="#sobre" className="hover:text-white transition-colors">Sobre Nós</a></li>
+              <li><a href="#equipamentos" className="hover:text-white transition-colors">Equipamentos</a></li>
+              <li><a href="#galeria" className="hover:text-white transition-colors">Galeria</a></li>
+              <li><a href="#contato" className="hover:text-white transition-colors">Contato</a></li>
+            </ul>
+          </nav>
         </div>
-      </header>
+      </div>
+    </header>
 
       {/* Seção A Fotocabine */}
       <section id="fotocabine" className="py-20 bg-gray-100 text-black">
