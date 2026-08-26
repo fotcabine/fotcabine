@@ -1,6 +1,6 @@
-/* Tailwind CSS v4 */
-@import "tailwindcss/preflight"; /* Substitui @tailwind base */
-@tailwind utilities; /* Substitui @tailwind components */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 /* Estilos personalizados */
 body {

@@ -4,11 +4,7 @@ module.exports = {
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
-    extend: {
-      colors: {
-        laranja: '#FF6B00',
-      },
-    },
+    extend: {},
   },
   plugins: [],
 }
