@@ -109,53 +109,64 @@ function App() {
       </section>
 
 {/* Seção Equipamentos - Layout Tradicional com Fotos Ampliadas */}
-      <section id="equipamentos" className="bg-slate-100 py-24 border-y border-slate-200">
-        <div className="container mx-auto text-center px-4">
-          <h2 className="text-4xl md:text-5xl font-black mb-4 text-slate-900 tracking-tight">
-            Nossos Equipamentos
-          </h2>
-          <p className="text-slate-700 font-medium max-w-2xl mx-auto mb-14 text-base leading-relaxed">
-            Especialistas em eternizar momentos. Escolha a opção perfeita para a sua festa.
-          </p>
+<section id="equipamentos" className="bg-slate-100 py-16 md:py-24 border-y border-slate-200">
+  <div className="container mx-auto text-center px-4">
+    <h2 className="text-3xl md:text-5xl font-black mb-4 text-slate-900 tracking-tight">
+      Nossos Equipamentos
+    </h2>
+    <p className="text-slate-700 font-medium max-w-2xl mx-auto mb-10 md:mb-14 text-base leading-relaxed">
+      Transformando seu evento em um momento inesquecível.
+    </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            
-            {[
-              { id: '1', nome: 'Cabine de Fotos', desc: 'A tradicional cabine fechada que garante privacidade e muita diversão, entregando fotos impressas personalizadas na hora.', equip: 'Cabine de Fotos' },
-              { id: '2', nome: 'Tótem Retrô', desc: 'Design vintage elegante em madeira nobre, ideal para compor a decoração de casamentos e eventos sofisticados.', equip: 'Tótem Retrô' },
-              { id: '3', nome: 'Plataforma 360°', desc: 'Vídeos incríveis em slow motion gerados em tempo real com efeitos visuais e música para compartilhamento imediato.', equip: 'Plataforma 360' },
-              { id: '4', nome: 'Espelho Mágico', desc: 'Espelho touchscreen interativo em tamanho real com animações dinâmicas e opção de assinar a foto na própria tela.', equip: 'Espelho Mágico' },
-              { id: '5', nome: 'VídeoBook', desc: 'Grave depoimentos emocionantes e divertidos dos seus convidados em alta resolução de áudio e vídeo.', equip: 'VídeoBook' },
-              { id: '6', nome: 'GuestBook', desc: 'Álbum físico personalizado onde os convidados colam a cópia da foto impressa e deixam recados carinhosos.', equip: null },
-              { id: '7', nome: 'Tótem 32"', desc: 'Super tela de 32 polegadas com ótima visualização para fotos em grandes grupos e excelente destaque na festa.', equip: null },
-              { id: '8', nome: 'Cabine Vogue', desc: 'Túnel de iluminação de alta intensidade em estilo passarela para registros fotográficos e vídeos profissionais.', equip: null },
-              { id: '9', nome: 'Tótem IA / Mobile', desc: 'Inteligência Artificial para troca de cenários virtuais, criação de avatares interativos e envio rápido direto ao celular.', equip: 'MobileBooth' },
-            ].map((item) => (
-              <div key={item.id} className="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col justify-between text-left">
-                <div>
-                  <div className="h-80 overflow-hidden bg-slate-200">
-                    <img src={`/imagens/equipamento${item.id}.jpg`} alt={item.nome} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-2xl font-black text-laranja uppercase mb-3">{item.nome}</h3>
-                    <p className="text-slate-800 font-medium text-base leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-                <div className="p-6 pt-0">
-                  <a 
-                    href="#contato" 
-                    onClick={() => item.equip && setEquipamento(item.equip)} 
-                    className="inline-block text-base font-bold text-slate-900 hover:text-laranja transition-colors"
-                  >
-                    Solicitar Orçamento &rarr;
-                  </a>
-                </div>
-              </div>
-            ))}
-
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      
+      {[
+        { id: '1', nome: 'Cabine de Fotos', desc: 'A tradicional cabine fechada que garante privacidade e muita diversão, entregando fotos impressas personalizadas na hora.', equip: 'Cabine de Fotos' },
+        { id: '2', nome: 'Tótem Retrô', desc: 'Design vintage elegante em madeira nobre, ideal para compor a decoração de casamentos e eventos sofisticados.', equip: 'Tótem Retrô' },
+        { id: '3', nome: 'Plataforma 360°', desc: 'Vídeos incríveis em slow motion gerados em tempo real com efeitos visuais e música para compartilhamento imediato.', equip: 'Plataforma 360' },
+        { id: '4', nome: 'Espelho Mágico', desc: 'Espelho touchscreen interativo em tamanho real com animações dinâmicas e opção de assinar a foto na própria tela.', equip: 'Espelho Mágico' },
+        { id: '5', nome: 'VídeoBook', desc: 'Grave depoimentos emocionantes e divertidos dos seus convidados em alta resolução de áudio e vídeo.', equip: 'VídeoBook' },
+        { id: '6', nome: 'GuestBook', desc: 'Álbum físico personalizado onde os convidados colam a cópia da foto impressa e deixam recados carinhosos.', equip: null },
+        { id: '7', nome: 'Tótem 32"', desc: 'Super tela de 32 polegadas com ótima visualização para fotos em grandes grupos e excelente destaque na festa.', equip: null },
+        { id: '8', nome: 'Cabine Vogue', desc: 'Túnel de iluminação de alta intensidade em estilo passarela para registros fotográficos e vídeos profissionais.', equip: null },
+        { id: '9', nome: 'Tótem IA / Mobile', desc: 'Inteligência Artificial para troca de cenários virtuais, criação de avatares interativos e envio rápido direto ao celular.', equip: 'MobileBooth' },
+      ].map((item) => (
+        <div key={item.id} className="w-full bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col justify-between text-left">
+          <div>
+            <div className="w-full h-64 sm:h-80 overflow-hidden bg-slate-200 relative">
+              <img 
+                src={`/imagens/equipamento${item.id}.jpg`} 
+                alt={item.nome} 
+                className="w-full h-full object-cover block"
+                onError={(e) => {
+                  /* Fallback caso a imagem esteja com nome em maiúsculas */
+                  if (!e.target.dataset.triedUpper) {
+                    e.target.dataset.triedUpper = 'true';
+                    e.target.src = `/imagens/EQUIPAMENTO${item.id}.jpg`;
+                  }
+                }}
+              />
+            </div>
+            <div className="p-6">
+              <h3 className="text-2xl font-black text-laranja uppercase mb-3">{item.nome}</h3>
+              <p className="text-slate-800 font-medium text-base leading-relaxed">{item.desc}</p>
+            </div>
+          </div>
+          <div className="p-6 pt-0">
+            <a 
+              href="#contato" 
+              onClick={() => item.equip && setEquipamento(item.equip)} 
+              className="inline-block text-base font-bold text-slate-900 hover:text-laranja transition-colors"
+            >
+              Solicitar Orçamento &rarr;
+            </a>
           </div>
         </div>
-      </section>
+      ))}
+
+    </div>
+  </div>
+</section>
 
       {/* Seção Galeria Masonry Dinâmica */}
       <section id="galeria">
