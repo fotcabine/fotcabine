@@ -29,14 +29,14 @@ export default function GaleriaMasonry({ midias = [] }) {
   };
 
   return (
-    <div style={{ backgroundColor: '#020617', color: '#f8fafc', padding: '2rem 1rem', width: '100%' }}>
+    <div style={{ backgroundColor: '#141414', color: '#ffffff', padding: '2rem 1rem', width: '100%' }}>
       {/* Cabeçalho */}
       <div style={{ maxWidth: '1200px', margin: '0 auto 2rem auto', textAlign: 'center' }}>
         <h2 style={{ fontSize: '2.25rem', fontWeight: 'bold', color: '#FF6B00', marginBottom: '0.5rem' }}>
           Galeria de Fotos
         </h2>
-        <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>
-          Clique nas fotos para ver em tamanho amplo e navegar.
+        <p style={{ color: '#c9c9c9', fontSize: '0.9rem' }}>
+          Fotos reais dos nossos equipamentos em ação. Clique para ver em tamanho amplo e navegar.
         </p>
       </div>
 
@@ -60,8 +60,8 @@ export default function GaleriaMasonry({ midias = [] }) {
               position: 'relative',
               borderRadius: '0.75rem',
               overflow: 'hidden',
-              backgroundColor: '#0f172a',
-              border: '1px solid #1e293b',
+              backgroundColor: '#1e1e1e',
+              border: '1px solid #2b2b2b',
               cursor: 'pointer',
               transition: 'transform 0.3s ease, box-shadow 0.3s ease'
             }}
@@ -103,7 +103,7 @@ export default function GaleriaMasonry({ midias = [] }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: 'rgba(2, 6, 23, 0.92)',
+            backgroundColor: 'rgba(0, 0, 0, 0.92)',
             backdropFilter: 'blur(8px)'
           }}
         >
@@ -117,7 +117,7 @@ export default function GaleriaMasonry({ midias = [] }) {
               zIndex: 10000,
               padding: '0.5rem',
               borderRadius: '9999px',
-              backgroundColor: 'rgba(15, 23, 42, 0.8)',
+              backgroundColor: 'rgba(20, 20, 20, 0.85)',
               color: '#fff',
               border: 'none',
               cursor: 'pointer'
@@ -135,7 +135,7 @@ export default function GaleriaMasonry({ midias = [] }) {
               zIndex: 10000,
               padding: '0.75rem',
               borderRadius: '9999px',
-              backgroundColor: 'rgba(15, 23, 42, 0.8)',
+              backgroundColor: 'rgba(20, 20, 20, 0.85)',
               color: '#fff',
               border: 'none',
               cursor: 'pointer'
@@ -153,7 +153,7 @@ export default function GaleriaMasonry({ midias = [] }) {
               zIndex: 10000,
               padding: '0.75rem',
               borderRadius: '9999px',
-              backgroundColor: 'rgba(15, 23, 42, 0.8)',
+              backgroundColor: 'rgba(20, 20, 20, 0.85)',
               color: '#fff',
               border: 'none',
               cursor: 'pointer'
@@ -183,14 +183,14 @@ export default function GaleriaMasonry({ midias = [] }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '1.5rem',
-                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                backgroundColor: 'rgba(20, 20, 20, 0.92)',
                 padding: '0.5rem 1.5rem',
                 borderRadius: '1rem',
-                border: '1px solid #1e293b'
+                border: '1px solid #2b2b2b'
               }}
             >
               <span style={{ fontSize: '0.9rem', color: '#fff' }}>
-                {fotoAtual.titulo || `Registro #${indexFoto + 10}`}
+                {fotoAtual.titulo || `Foto ${indexFoto + 1} de ${midias.length}`}
               </span>
               <a
                 href={fotoAtual.url}

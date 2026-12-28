@@ -1,315 +1,588 @@
-/* App.css */
+/* Fot Cabine — identidade preto e laranja vibrante.
+   Layout portado da prévia aprovada, mantendo o cuidado com o celular
+   dos últimos ajustes de responsividade. */
 
-/* Estilo para a faixa laranja no cabeçalho */
-.header-bg-laranja {
-  background-color: #FF7F32; /* Laranja vibrante */
-  padding: 5px 0; /* Ajuste o padding conforme necessário */
+:root {
+  --preto: #0a0a0a;
+  --preto-2: #141414;
+  --preto-3: #1e1e1e;
+  --laranja: #ff6a00;
+  --laranja-claro: #ff8a2a;
+  --branco: #ffffff;
+  --cinza: #c9c9c9;
+  --verde: #25d366;
 }
 
-/* Logo ajustada para a direita */
-.logo-container {
-  flex-grow: 1;
-  text-align: left; /* Ajuste para esquerda */
-  padding-left: 110px; /* Adiciona um espaçamento à esquerda para afastar da borda */
+* {
+  box-sizing: border-box;
 }
 
-.logo {
-  width: 100px; /* A logo ocupará 100% da largura da faixa */
-  height: auto;    /* Mantém a proporção da imagem */
-  }
-
-/* Estilos do menu de navegação */
-.nav-list {
-display: flex;
-  justify-content: right;
-  align-items: center; /* Centraliza verticalmente os itens */
-  padding: 0;
-  list-style: none;
+html {
+  scroll-behavior: smooth;
 }
 
-.nav-list li {
-  margin: 0 15px;
+body {
+  background: var(--preto);
+  color: var(--branco);
+  line-height: 1.55;
 }
 
-.nav-list a {
-  color: white;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-/* Efeito de hover */
-.nav-list a:hover {
-  color: #000; /* Altera para preto ao passar o mouse */
-}
-
-/* Seção Fotocabine */
-#fotocabine {
-  padding: 190px 0;
-  background-color: #ffffff; /* Cor de fundo branco para a seção Fotocabine */
-  color: #000000; /* Cor do texto preta */
-}
-
-#fotocabine h2 {
-  color: #FF4500; /* Título em laranja vibrante */
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-    margin-left: 70px; /* Adiciona margem à esquerda para mover o título para a direita */
-}
-
-#fotocabine p {
-  text-align: justify; /* Justificar o texto */
-  max-width: 900px; /* Limitar a largura do parágrafo */
-  margin: 0 auto; /* Centralizar o parágrafo dentro do contêiner */
-  font-size: 1.5rem; /* Tamanho da fonte */
-  padding-left: 20px; /* Adiciona espaço à esquerda */
-  padding-right: 20px; /* Adiciona espaço à direita */
-}
-
-/* Seção Sobre */
-#sobre {
-  padding: 190px 0;
-  background-color: #030303; /* Fundo preto suave */
-  color: white;
-}
-
-#sobre h2 {
-  color: #FF4500; /* Título em laranja vibrante */
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  margin-left: 70px; /* Adiciona margem à esquerda para mover o título para a direita */
-}
-#sobre p {
-  text-align: justify; /* Justificar o texto */
-  max-width: 900px; /* Limitar a largura do parágrafo */
-  margin: 0 auto; /* Centralizar o parágrafo dentro do contêiner */
-  font-size: 1.5rem; /* Aumente o tamanho da fonte conforme necessário */
-  padding-left: 20px; /* Adiciona espaço à esquerda */
-  padding-right: 20px; /* Adiciona espaço à direita */
-}
-
-/* Seção Equipamentos */
-#equipamentos {
-  background-color: #ffffff; /* Fundo branco */
-  padding: 60px 0; /* Espaçamento em cima e embaixo */
-}
-
-#equipamentos h2 {
-  color: #FF4500; /* Título laranja vibrante */
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-    margin-left: 70px; /* Adiciona margem à esquerda para mover o título para a direita */
-}
-
-#equipamentos p {
-  font-size: 1.5rem;
-  text-align: justify;
-  max-width: 900px;
-  margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-#equipamentos .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 colunas por linha */
-  gap: 15px;
-  margin-top: 30px; /* Aumenta o espaço entre o texto e as imagens */
-}
-
-#equipamentos .grid img {
-  width: 40%; /* Reduzir a largura das imagens para 40% */
-  height: auto;
-  object-fit: cover;
-  margin: 0 auto; /* Centralizando a imagem */
-}
-
-#equipamentos .grid div {
-  background-color: #f3f2f2;
-  padding: 15px; /* Menos padding nas caixas */
-  border-radius: 8px;
-  text-align: center;
-}
-
-#equipamentos .grid p {
-  margin-top: 10px;
-  font-size: 1rem;
-  color: #131313; /* Cor preta vibrante */
-  text-align: center; /* Centraliza a descrição abaixo da imagem */
-  font-weight: bold; /* Deixa o texto mais chamativo */
-}
-
-/* Adicionar a cor laranja vibrante */
-.text-laranja {
-  color: #FF4500; /* Cor laranja vibrante */
-}
-
-/* Seção Galeria */
-#galeria {
-  background-color: #000000; /* Fundo preto vibrante */
-  padding: 40px 0; /* Espaçamento em cima e embaixo */
-  border: 2px solid #ffffff; /* Borda branca fina ao redor da seção */
-  border-radius: 8px; /* Bordas arredondadas */
-}
-
-#galeria h2 {
-  color: #FF4500; /* Cor laranja vibrante para o título */
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-    margin-left: 70px; /* Adiciona margem à esquerda para mover o título para a direita */
-}
-
-#galeria .grid {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr); /* 8 colunas por linha */
-  gap: 10px; /* Espaçamento entre as imagens */
-}
-
-#galeria .grid div {
-  background-color: #f4f4f4; /* Fundo claro para o item */
-  padding: 0; /* Remover o padding da div */
-  border-radius: 8px; /* Bordas arredondadas */
-  text-align: center;
-  position: relative; /* Para garantir o comportamento correto da imagem */
-  width: 100%; /* Garante que a largura da div será proporcional */
-  height: 0; /* Faz a altura ser calculada */
-  padding-bottom: 100%; /* Faz a altura igual à largura para torná-la quadrada */
-}
-
-#galeria .grid img {
-  position: absolute; /* Posiciona a imagem dentro da div */
-  top: 0;
-  left: 0;
-  width: 100%; /* Faz a imagem ocupar 100% da largura da div */
-  height: 100%; /* Faz a imagem ocupar 100% da altura da div */
-  object-fit: cover; /* Faz com que a imagem ocupe o espaço sem distorcer */
-  border-radius: 8px; /* Bordas arredondadas nas imagens */
-}
-/* Estilo para a seção de contato */
-#contato {
-  padding: 20px 0;
-  background-color: #ffffff; /* Cor de fundo branco para a seção Fotocabine */
-  color: #000000; /* Cor do texto preta */
-}
-
-#contato h2 {
-  color: #FF4500; /* Título em laranja vibrante */
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-    margin-left: 70px; /* Adiciona margem à esquerda para mover o título para a direita */
-  margin-top: -15px; /* Diminui o espaço entre a seção anterior e a seção de contato */
-
-  }
-#contato form {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-#contato input, #contato textarea, #contato select {
-  width: 100%;
-  padding: 15px;
-  margin-bottom: 20px;
-  border: 1px solid #ccc;
-  border-radius: 8px; /* Bordas arredondadas */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombreamento suave */
-  font-size: 1rem;
-}
-
-#contato textarea {
-  min-height: 150px;
-}
-
-#contato label {
+img {
   display: block;
-  font-size: 1rem;
-  font-weight: bold;
-  margin-bottom: 5px;
+  max-width: 100%;
 }
 
-/* Caixa de mensagem */
-#contato .row {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+section {
+  padding: 64px 0;
+  scroll-margin-top: 84px;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+h2 .laranja,
+.hero h1 .laranja {
+  color: var(--laranja);
+}
+
+.sub {
+  color: var(--cinza);
+  max-width: 640px;
+  margin: 0 0 34px;
+}
+
+/* Topo fixo */
+.topo-fixo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: rgba(10, 10, 10, 0.94);
+  border-bottom: 2px solid var(--laranja);
+  backdrop-filter: blur(6px);
+}
+
+.topo {
   display: flex;
-  gap: 20px; /* Espaçamento entre os campos */
-  flex-wrap: wrap; /* Permite que os campos quebrem a linha em telas menores */
+  align-items: center;
+  gap: 18px;
+  padding: 8px 0;
 }
 
-#contato .col {
-  flex: 1;
-  min-width: 220px; /* Garante que os campos não fiquem muito pequenos */
+.logo-topo {
+  height: 58px;
+  width: 58px;
+  object-fit: contain;
+  background: #000;
+  border-radius: 8px;
 }
 
-#contato button {
-  background-color: #FF7F32; /* Laranja vibrante */
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px; /* Bordas arredondadas */
+.nav-list {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.nav-list a:hover {
+  color: var(--laranja-claro);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--laranja);
+  color: #fff;
+  font-weight: 800;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 0;
   cursor: pointer;
   font-size: 1rem;
-  width: 100%; /* O botão ocupa toda a largura */
-  transition: background-color 0.3s;
+  font-family: inherit;
+  text-align: center;
+  transition: background 0.2s, transform 0.2s;
 }
 
-#contato button:hover {
-  background-color: #e06722; /* Tom mais escuro quando passa o mouse */
+.btn:hover {
+  background: var(--laranja-claro);
+  transform: translateY(-1px);
 }
 
-/* Rodapé com faixa laranja */
-footer {
-  background-color: #FF7F32; /* Faixa laranja */
-  color: white;
-  padding: 20px 0;
+.btn-whats {
+  background: var(--verde);
+  color: #06280f;
 }
 
-footer .container {
-  display: flex;
-  justify-content: space-between; /* Distribui os itens à esquerda e à direita */
+.btn-whats:hover {
+  background: #3be07c;
+}
+
+.btn-vazado {
+  background: transparent;
+  border: 2px solid var(--laranja);
+  color: #fff;
+}
+
+.btn-vazado:hover {
+  background: rgba(255, 106, 0, 0.15);
+}
+
+.btn-topo {
+  padding: 10px 18px;
+  white-space: nowrap;
+}
+
+.insta {
+  font-weight: 700;
+  color: var(--laranja-claro);
+  white-space: nowrap;
+}
+
+/* Hero */
+.hero {
+  padding: 150px 0 70px;
+  background:
+    radial-gradient(900px 480px at 85% 0%, rgba(255, 106, 0, 0.28), transparent 60%),
+    var(--preto);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
   align-items: center;
 }
 
-footer .social-links {
+.selo {
+  display: inline-block;
+  background: var(--laranja);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 6vw, 3.7rem);
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.hero p {
+  color: var(--cinza);
+  font-size: 1.12rem;
+  max-width: 520px;
+  margin: 0 0 28px;
+}
+
+.hero-botoes {
   display: flex;
-  gap: 20px; /* Espaçamento entre os links de redes sociais */
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
 }
 
-footer .social-links a {
-  margin: 0 50px;
-  color: white;
-  text-decoration: none;
+.prova {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-footer .social-links a:hover {
-  color: black;
+.prova span {
+  border: 1px solid #333;
+  background: var(--preto-2);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 0.92rem;
 }
 
-footer .copyright {
-  text-align: right;
-  margin-right: 40px; /* Adiciona um espaço à direita para afastar dos links */
+.prova b {
+  color: var(--laranja-claro);
 }
-/* App.css */
 
-/* Estilo para o botão flutuante do WhatsApp */
-.whatsapp-button {
-  position: fixed;
-  bottom: 80px;
-  right: 20px;
-  background-color: #25d366; /* Cor verde do WhatsApp */
-  color: white;
-  padding: 15px;
-  border-radius: 50%;
-  font-size: 24px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.hero-foto {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid var(--laranja);
+  box-shadow: 0 24px 60px rgba(255, 106, 0, 0.25);
+  height: 560px;
+}
+
+/* Slideshow do hero: fotos sobrepostas com crossfade, altura fixa
+   para a página não pular entre uma foto e outra. */
+.hero-foto img.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero-foto img.slide.ativo {
+  opacity: 1;
+}
+
+.hero-pontinhos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  transition: background-color 0.3s ease;
+  gap: 8px;
+  z-index: 2;
 }
 
-.whatsapp-button:hover {
-  background-color: #128c7e; /* Cor mais escura do WhatsApp ao passar o mouse */
+.hero-pontinhos .pontinho {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.45);
   cursor: pointer;
 }
 
-/* Estilo para o ícone dentro do botão */
-.whatsapp-button i0 {
-  margin-right: 10px;
+.hero-pontinhos .pontinho.ativo {
+  background: var(--laranja);
+  border-color: var(--laranja);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-foto img.slide {
+    transition: none;
+  }
+}
+
+/* Equipamentos */
+.equipamentos {
+  background: var(--preto-2);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.cartao {
+  background: var(--preto-3);
+  border: 1px solid #2b2b2b;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cartao img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.cartao .texto {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cartao h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.cartao p {
+  color: var(--cinza);
+  font-size: 0.97rem;
+  flex: 1;
+  margin: 0;
+}
+
+.cartao .ideal {
+  color: var(--laranja-claro);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.cartao .btn {
+  margin-top: 10px;
+}
+
+/* Como funciona */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.passo {
+  background: var(--preto-2);
+  border: 1px solid #2b2b2b;
+  border-top: 4px solid var(--laranja);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.passo .numero {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--laranja);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.passo h3 {
+  margin: 0 0 8px;
+}
+
+.passo p {
+  color: var(--cinza);
+  margin: 0;
+}
+
+/* Galeria (componente GaleriaMasonry, com lightbox) */
+#galeria {
+  padding: 0;
+  background: var(--preto-2);
+}
+
+/* Sobre */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.sobre-logo {
+  background: #000;
+  border: 2px solid var(--laranja);
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.sobre-logo img {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.sobre p {
+  color: var(--cinza);
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.sobre b {
+  color: #fff;
+}
+
+/* Orçamento */
+.orcamento {
+  background: linear-gradient(180deg, var(--preto-2), var(--preto));
+}
+
+.orcamento form {
+  background: var(--preto-3);
+  border: 1px solid #2b2b2b;
+  border-radius: 20px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo.largo {
+  grid-column: 1 / -1;
+}
+
+.orcamento label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.orcamento input,
+.orcamento select,
+.orcamento textarea {
+  background: #0f0f0f;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  color: #fff;
+  padding: 13px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+}
+
+.orcamento input:focus,
+.orcamento select:focus,
+.orcamento textarea:focus {
+  outline: 2px solid var(--laranja);
+  border-color: transparent;
+}
+
+.btn-enviar {
+  grid-column: 1 / -1;
+  font-size: 1.1rem;
+  padding: 16px;
+}
+
+.form-nota {
+  grid-column: 1 / -1;
+  color: var(--cinza);
+  font-size: 0.92rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* Rodapé */
+footer {
+  border-top: 2px solid var(--laranja);
+  padding: 44px 0 110px;
+  background: #000;
+}
+
+.rodape {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rodape img {
+  height: 110px;
+  width: 110px;
+  object-fit: contain;
+  background: #000;
+}
+
+.rodape p {
+  color: var(--cinza);
+  margin: 6px 0;
+}
+
+.rodape a {
+  color: var(--laranja-claro);
+  font-weight: 700;
+}
+
+/* Botão flutuante do WhatsApp */
+.whats-flutuante {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: #fff;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.whats-flutuante:hover {
+  background: #1ebe5b;
+}
+
+.whats-flutuante svg {
+  width: 34px;
+  height: 34px;
+  fill: #fff;
+}
+
+/* Celular */
+@media (max-width: 860px) {
+  .nav-list {
+    display: none;
+  }
+
+  .topo {
+    gap: 12px;
+  }
+
+  .insta {
+    margin-left: auto;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  .hero {
+    padding: 122px 0 52px;
+  }
+
+  .hero-grid,
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-foto {
+    height: 420px;
+  }
+
+  .grade,
+  .passos {
+    grid-template-columns: 1fr;
+  }
+
+  .orcamento form {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .hero-botoes .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 430px) {
+  .btn-topo {
+    padding: 9px 13px;
+    font-size: 0.92rem;
+  }
+
+  .insta {
+    font-size: 0.92rem;
+  }
+
+  .logo-topo {
+    height: 50px;
+    width: 50px;
+  }
 }
