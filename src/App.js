@@ -1,379 +1,532 @@
-import React, { useState } from 'react';
-import './App.css'; 
+import React, { useEffect, useState } from 'react';
+import './App.css';
 import GaleriaMasonry from './components/GaleriaMasonry';
 
+// Os 9 equipamentos oficiais da Fot Cabine, na ordem combinada.
+const EQUIPAMENTOS = [
+  {
+    nome: 'Cabine de Fotos',
+    foto: '/imagens/cabine-de-fotos.jpg',
+    texto:
+      'A tradicional cabine fechada, personalizada no tema da festa, com tirinhas impressas na hora.',
+    ideal: 'Ideal para 15 anos e aniversários',
+  },
+  {
+    nome: 'Totem Retrô',
+    foto: '/imagens/totem-retro.jpg',
+    texto:
+      'Charme vintage em madeira que combina com a decoração e entrega fotos impressas lindas.',
+    ideal: 'Ideal para casamentos',
+  },
+  {
+    nome: 'Mega Totem',
+    foto: '/imagens/mega-totem.jpg',
+    texto:
+      'Totem grandão e totalmente personalizado com a identidade da sua festa ou da sua empresa.',
+    ideal: 'Ideal para confraternizações',
+  },
+  {
+    nome: 'Totem Ring Light',
+    foto: '/imagens/totem-ring-light.jpg',
+    texto: 'Luz perfeita no rosto e foto na hora: todo mundo sai bonito, sem esforço.',
+    ideal: 'Ideal para formaturas e aniversários',
+  },
+  {
+    nome: 'Cabine Vogue',
+    foto: '/imagens/cabine-vogue.jpg',
+    texto:
+      'Sua festa vira capa de revista: pose de estrela e foto impressa digna de moldura.',
+    ideal: 'Ideal para 15 anos',
+  },
+  {
+    nome: 'Mobile com fotos e mensagens',
+    foto: '/imagens/mobile.jpg',
+    texto:
+      'A gente circula pela festa fotografando os convidados e gravando mensagens para os homenageados.',
+    ideal: 'Ideal para casamentos',
+  },
+  {
+    nome: 'VideoBook',
+    foto: '/imagens/videobook.jpg',
+    texto:
+      'Os convidados gravam depoimentos em vídeo e áudio — uma lembrança que emociona por anos.',
+    ideal: 'Ideal para casamentos e 15 anos',
+  },
+  {
+    nome: 'Plataforma 360',
+    foto: '/imagens/plataforma-360.jpg',
+    texto:
+      'Vídeo girando em volta dos convidados, pronto para postar e fazer sucesso nas redes.',
+    ideal: 'Ideal para todos os tipos de festa',
+  },
+  {
+    nome: 'Espelho Mágico',
+    foto: '/imagens/espelho-magico.jpg',
+    texto:
+      'Espelho interativo em tamanho real, com tapete vermelho: pose, sorria e receba sua foto.',
+    ideal: 'Ideal para casamentos e 15 anos',
+  },
+];
+
+// Slideshow do hero: fotos reais da galeria, vários equipamentos e festas
+// (não só a Plataforma 360), na ordem em que aparecem.
+const HERO_SLIDES = [
+  { foto: '/imagens/foto11.jpg', alt: 'Cabine de Fotos da Fot Cabine com cortina vermelha em festa real' },
+  { foto: '/imagens/foto34.jpg', alt: 'Noivos sorrindo com as fotos impressas da Fot Cabine' },
+  { foto: '/imagens/foto50.jpg', alt: 'Espelho Mágico da Fot Cabine com tapete vermelho' },
+  { foto: '/imagens/hero.jpg', alt: 'Noiva se divertindo na Plataforma 360 da Fot Cabine' },
+  { foto: '/imagens/foto30.jpg', alt: 'Mão segurando fotos impressas na hora pela Fot Cabine' },
+  { foto: '/imagens/foto32.jpg', alt: 'Totem Retrô de madeira da Fot Cabine em festa real' },
+  { foto: '/imagens/foto60.jpg', alt: 'Noivos se beijando junto ao Totem Retrô da Fot Cabine' },
+  { foto: '/imagens/foto61.jpg', alt: 'Convidada gravando mensagem no VideoBook da Fot Cabine' },
+];
+
+const WHATSAPP_URL =
+  'https://api.whatsapp.com/send?phone=5521992801818&text=' +
+  encodeURIComponent('Olá! Gostaria de um orçamento.');
+
 function App() {
-  // Estados do formulário
+  // Estados do formulário de orçamento
   const [nome, setNome] = useState('');
-  const [email, setEmail] = useState('');
-  const [telefone, setTelefone] = useState('');
-  const [localEvento, setLocalEvento] = useState('');
   const [dataEvento, setDataEvento] = useState('');
-  const [equipamento, setEquipamento] = useState('');
+  const [localEvento, setLocalEvento] = useState('');
   const [tipoEvento, setTipoEvento] = useState('');
   const [numeroConvidados, setNumeroConvidados] = useState('');
+  const [equipamento, setEquipamento] = useState('');
   const [mensagem, setMensagem] = useState('');
 
-  const limparFormulario = () => {
-    setNome("");
-    setEmail("");
-    setTelefone("");
-    setLocalEvento("");
-    setDataEvento("");
-    setEquipamento("");
-    setTipoEvento("");
-    setNumeroConvidados("");
-    setMensagem("");
-  };
-
-  // Gera link do WhatsApp
+  // Mesmo fluxo de sempre: o formulário monta a mensagem com os dados do
+  // evento e abre o WhatsApp da Fot Cabine. Assim a conversa já começa
+  // sabendo local, tipo de evento e quantidade de convidados — e o
+  // equipamento escolhido mostra se o cliente já sabe o que quer.
   const gerarMensagemWhatsApp = () => {
-    const mensagemFormatted =
-      `*Mensagem*: ${mensagem}\n\n` +
-      `*Nome*: ${nome}\n` +
-      `*E-mail*: ${email}\n` +
-      `*Telefone*: ${telefone}\n` +
-      `*Local do Evento*: ${localEvento}\n` +
-      `*Data do Evento*: ${dataEvento}\n` +
-      `*Equipamento Desejado*: ${equipamento}\n` +
-      `*Tipo de Evento*: ${tipoEvento}\n` +
-      `*Número de Convidados*: ${numeroConvidados}`;
-
-    const mensagemCodificada = encodeURIComponent(mensagemFormatted);
-    return `https://wa.me/5521992801818?text=${mensagemCodificada}`;
+    const dataBr = dataEvento ? dataEvento.split('-').reverse().join('/') : '';
+    const linhas = [
+      'Olá! Acessei o site da Fot Cabine e gostaria de um orçamento.',
+      '',
+      `Nome: ${nome}`,
+      `Data do evento: ${dataBr}`,
+      `Local do evento: ${localEvento}`,
+      `Tipo de evento: ${tipoEvento}`,
+      `Número de convidados: ${numeroConvidados}`,
+      `Equipamento que mais agradou: ${equipamento}`,
+    ];
+    if (mensagem.trim()) {
+      linhas.push('', `Mensagem: ${mensagem.trim()}`);
+    }
+    return `https://api.whatsapp.com/send?phone=5521992801818&text=${encodeURIComponent(
+      linhas.join('\n')
+    )}`;
   };
 
   const handleSubmitForm = (e) => {
     e.preventDefault();
-    alert("Mensagem enviada, logo retornaremos o contato via WhatsApp!");
     window.open(gerarMensagemWhatsApp(), '_blank');
-    limparFormulario();
   };
 
-  // Gerar o array com os caminhos das mídias locais (foto10.jpg a foto65.jpg)
+  // "Quero esse": leva ao formulário já com o equipamento selecionado.
+  // Slideshow do hero
+  const [slideAtual, setSlideAtual] = useState(0);
+  const [slidePausado, setSlidePausado] = useState(false);
+
+  // Pré-carrega as fotos do slideshow para a troca não piscar
+  useEffect(() => {
+    HERO_SLIDES.forEach((slide) => {
+      const img = new Image();
+      img.src = slide.foto;
+    });
+  }, []);
+
+  // Troca automática a cada 3,5s; pausa no hover/toque/foco e
+  // não roda para quem prefere movimento reduzido.
+  useEffect(() => {
+    if (slidePausado) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setSlideAtual((atual) => (atual + 1) % HERO_SLIDES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [slidePausado]);
+
+  const escolherEquipamento = (nomeEquipamento) => {
+    setEquipamento(nomeEquipamento);
+    const secao = document.getElementById('orcamento');
+    if (secao) secao.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Galeria completa: foto10.jpg a foto65.jpg (56 fotos)
   const fotosLocais = [];
   for (let i = 10; i <= 65; i++) {
     fotosLocais.push({
       id: i,
       url: `/imagens/foto${i}.jpg`,
-      titulo: `Registro #${i}`,
-      tipo: 'foto'
+      titulo: `Foto de festa da Fot Cabine`,
+      tipo: 'foto',
     });
   }
 
-return (
-  <React.Fragment>
-    {/* Cabeçalho */}
-    <header className="header-container sticky top-0 z-50">
-      <div className="header-bg-laranja py-3 px-4">
-        <div className="container mx-auto flex items-center justify-between">
-          {/* Logo */}
-          <div className="logo-container">
-            <img src="/logo.png" alt="Logo" className="logo h-10 w-auto object-contain" />
-          </div>
-
-          {/* Menu de Navegação */}
-          <nav>
-            <ul className="nav-list">
-              <li><a href="#fotocabine" className="hover:text-white">A Fotcabine</a></li>
-              <li><a href="#sobre" className="hover:text-white">Sobre Nós</a></li>
-              <li><a href="#equipamentos" className="hover:text-white">Equipamentos</a></li>
-              <li><a href="#galeria" className="hover:text-white">Galeria</a></li>
-              <li><a href="#contato" className="hover:text-white">Contato</a></li>
-            </ul>
+  return (
+    <React.Fragment>
+      {/* Topo fixo */}
+      <header className="topo-fixo">
+        <div className="container topo">
+          <a href="#inicio" aria-label="Fot Cabine — início">
+            <img
+              className="logo-topo"
+              src="/logo-fotcabine-completa.jpg"
+              alt="Logo completa da Fot Cabine"
+            />
+          </a>
+          <nav className="nav-list">
+            <a href="#equipamentos">Equipamentos</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#sobre">Sobre</a>
           </nav>
+          <a
+            className="insta"
+            href="https://www.instagram.com/fotcabine/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @fotcabine
+          </a>
+          <a className="btn btn-topo" href="#orcamento">
+            Pedir orçamento
+          </a>
         </div>
-      </div>
-    </header>
+      </header>
 
-      {/* Seção A Fotocabine */}
-      <section id="fotocabine" className="py-20 bg-gray-100 text-black">
-        <div className="container mx-auto text-center">
-          <h2 className="text-4xl mb-6 text-laranja">A Fotcabine</h2>
-          <p className="text-justify max-w-3xl mx-auto">
-            Desde 2014 no mercado a Fotcabine teve o privilégio de estar presente nos momentos mais emocionantes como casamentos, formaturas, 15 anos e eventos corporativos de vários tipos. Temos orgulho em dizer que nunca deixamos de cumprir nossos contratos. Com equipamentos tradicionais como a CABINE DE FOTOS, sofisticados como o ESPELHO MÁGICO e como não poderia faltar os modernos como PLATAFORMA ou MOBILEBOOTH, estamos sempre criando recordações para uma vida toda, pois levamos para sua festa Mais que uma lembrança!
-          </p>
-        </div>
-      </section>
-
-      {/* Seção Sobre */}
-      <section id="sobre" className="py-20 bg-preto text-white">
-        <div className="container mx-auto text-center">
-          <h2 className="text-4xl mb-6 text-laranja">Sobre Nós</h2>
-          <p className="text-justify max-w-3xl mx-auto">
-            Somos a Família Teixeira: Felipe, Isis, Miguel, Nicolas e Vinicius.
-            Quando começamos a empresa ainda éramos apenas 4, mas logo chegou o quinto integrante!!!
-            Começamos com zero experiência no assunto e com o tempo fomos aprendendo tudo que podíamos e conseguimos sair de uma Cabine de Fotos para 8 equipamentos! E agora o legado está sendo passado, nossos filhos já estão executando eventos sozinhos e assim estamos até hoje. Nessa caminhada desde 2014 tivemos ajuda de muitos amigos para cumprir os compromissos, e somos muito gratos a eles e toda nossa família que sempre nos apoiou quando precisamos.
-          </p>
-        </div>
-      </section>
-
-{/* Seção Equipamentos - Layout Tradicional com Flexbox Responsivo */}
-<section id="equipamentos" className="bg-slate-100 py-16 md:py-24 border-y border-slate-200">
-  <div className="container mx-auto text-center px-4">
-    <h2 className="text-3xl md:text-5xl font-black mb-4 text-slate-900 tracking-tight">
-      Nossos Equipamentos
-    </h2>
-    <p className="text-slate-700 font-medium max-w-2xl mx-auto mb-10 md:mb-14 text-base leading-relaxed">
-      Especialistas em eternizar momentos. Escolha a opção perfeita para a sua festa.
-    </p>
-
-    {/* Container principal usando Flexbox em vez de Grid para garantir a quebra no mobile */}
-    <div className="flex flex-wrap justify-center -mx-4 max-w-7xl mx-auto">
-      
-      {[
-        { id: '1', nome: 'Cabine de Fotos', desc: 'A tradicional cabine fechada que garante privacidade e muita diversão, entregando fotos impressas personalizadas na hora.', equip: 'Cabine de Fotos' },
-        { id: '2', nome: 'Tótem Retrô', desc: 'Design vintage elegante em madeira nobre, ideal para compor a decoração de casamentos e eventos sofisticados.', equip: 'Tótem Retrô' },
-        { id: '3', nome: 'Plataforma 360°', desc: 'Vídeos incríveis em slow motion gerados em tempo real com efeitos visuais e música para compartilhamento imediato.', equip: 'Plataforma 360' },
-        { id: '4', nome: 'Espelho Mágico', desc: 'Espelho touchscreen interativo em tamanho real com animações dinâmicas e opção de assinar a foto na própria tela.', equip: 'Espelho Mágico' },
-        { id: '5', nome: 'VídeoBook', desc: 'Grave depoimentos emocionantes e divertidos dos seus convidados em alta resolução de áudio e vídeo.', equip: 'VídeoBook' },
-        { id: '6', nome: 'GuestBook', desc: 'Álbum físico personalizado onde os convidados colam a cópia da foto impressa e deixam recados carinhosos.', equip: null },
-        { id: '7', nome: 'Tótem 32"', desc: 'Super tela de 32 polegadas com ótima visualização para fotos em grandes grupos e excelente destaque na festa.', equip: null },
-        { id: '8', nome: 'Cabine Vogue', desc: 'Túnel de iluminação de alta intensidade em estilo passarela para registros fotográficos e vídeos profissionais.', equip: null },
-        { id: '9', nome: 'Tótem IA / Mobile', desc: 'Inteligência Artificial para troca de cenários virtuais, criação de avatares interativos e envio rápido direto ao celular.', equip: 'MobileBooth' },
-      ].map((item) => (
-        <div key={item.id} className="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-          <div className="w-full bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col justify-between text-left h-full">
+      <main id="inicio">
+        {/* Hero */}
+        <section className="hero">
+          <div className="container hero-grid">
             <div>
-              <div className="w-full h-64 sm:h-80 overflow-hidden bg-slate-200 relative">
-                <img 
-                  src={`/imagens/equipamento${item.id}.jpg`} 
-                  alt={item.nome} 
-                  className="w-full h-full object-cover block"
-                  onError={(e) => {
-                    if (!e.target.dataset.triedUpper) {
-                      e.target.dataset.triedUpper = 'true';
-                      e.target.src = `/imagens/EQUIPAMENTO${item.id}.jpg`;
-                    }
-                  }}
-                />
+              <span className="selo">Agenda 2027 aberta</span>
+              <h1>
+                Mais que uma <span className="laranja">lembrança!</span>
+              </h1>
+              <p>
+                Cabines, totens e equipamentos que fazem seus convidados rirem,
+                posarem e levarem a foto impressa na hora. Para casamentos, 15
+                anos, formaturas e confraternizações.
+              </p>
+              <div className="hero-botoes">
+                <a className="btn btn-whats" href="#orcamento">
+                  Pedir orçamento no WhatsApp
+                </a>
+                <a className="btn btn-vazado" href="#equipamentos">
+                  Ver equipamentos
+                </a>
               </div>
-              <div className="p-6">
-                <h3 className="text-2xl font-black text-laranja uppercase mb-3">{item.nome}</h3>
-                <p className="text-slate-800 font-medium text-base leading-relaxed">{item.desc}</p>
+              <div className="prova">
+                <span>
+                  <b>Desde 2014</b> em festas
+                </span>
+                <span>
+                  Atendimento da <b>Família Teixeira</b>
+                </span>
+                <span>
+                  Foto <b>impressa na hora</b>
+                </span>
               </div>
             </div>
-            <div className="p-6 pt-0">
-              <a 
-                href="#contato" 
-                onClick={() => item.equip && setEquipamento(item.equip)} 
-                className="inline-block text-base font-bold text-slate-900 hover:text-laranja transition-colors"
-              >
-                Solicitar Orçamento &rarr;
-              </a>
+            <div
+              className="hero-foto"
+              onMouseEnter={() => setSlidePausado(true)}
+              onMouseLeave={() => setSlidePausado(false)}
+              onTouchStart={() => setSlidePausado(true)}
+              onTouchEnd={() => setSlidePausado(false)}
+              onFocus={() => setSlidePausado(true)}
+              onBlur={() => setSlidePausado(false)}
+            >
+              {HERO_SLIDES.map((slide, i) => (
+                <img
+                  key={slide.foto}
+                  src={slide.foto}
+                  alt={i === slideAtual ? slide.alt : ''}
+                  aria-hidden={i !== slideAtual}
+                  className={i === slideAtual ? 'slide ativo' : 'slide'}
+                />
+              ))}
+              <div className="hero-pontinhos">
+                {HERO_SLIDES.map((slide, i) => (
+                  <button
+                    key={slide.foto}
+                    type="button"
+                    className={i === slideAtual ? 'pontinho ativo' : 'pontinho'}
+                    aria-label={`Ver foto ${i + 1} de ${HERO_SLIDES.length} do slideshow`}
+                    aria-current={i === slideAtual}
+                    onClick={() => setSlideAtual(i)}
+                  />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        </section>
 
-    </div>
-  </div>
-</section>
+        {/* Equipamentos */}
+        <section className="equipamentos" id="equipamentos">
+          <div className="container">
+            <h2>
+              Nossos <span className="laranja">equipamentos</span>
+            </h2>
+            <p className="sub">
+              São 9 jeitos de transformar sua festa em lembrança. Escolha o seu —
+              ou peça ajuda no orçamento que a gente indica o ideal.
+            </p>
+            <div className="grade">
+              {EQUIPAMENTOS.map((eq) => (
+                <article className="cartao" key={eq.nome}>
+                  <img
+                    src={eq.foto}
+                    alt={`${eq.nome} da Fot Cabine em festa real`}
+                    loading="lazy"
+                  />
+                  <div className="texto">
+                    <h3>{eq.nome}</h3>
+                    <p>{eq.texto}</p>
+                    <span className="ideal">{eq.ideal}</span>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => escolherEquipamento(eq.nome)}
+                    >
+                      Quero esse
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* Seção Galeria Masonry Dinâmica */}
-      <section id="galeria">
-        <GaleriaMasonry midias={fotosLocais} />
-      </section>
+        {/* Como funciona */}
+        <section id="como-funciona">
+          <div className="container">
+            <h2>
+              Como <span className="laranja">funciona</span>
+            </h2>
+            <p className="sub">Simples assim: você curte a festa, a gente cuida das fotos.</p>
+            <div className="passos">
+              <div className="passo">
+                <div className="numero">1</div>
+                <h3>Você escolhe o equipamento</h3>
+                <p>
+                  Conta pra gente a data, o local e o tipo da festa no orçamento.
+                  A gente confirma a disponibilidade e fecha tudo com você.
+                </p>
+              </div>
+              <div className="passo">
+                <div className="numero">2</div>
+                <h3>A gente monta e anima a festa</h3>
+                <p>
+                  Chegamos antes, montamos o equipamento personalizado no tema da
+                  sua festa e nossa equipe ajuda os convidados a posar.
+                </p>
+              </div>
+              <div className="passo">
+                <div className="numero">3</div>
+                <h3>Foto impressa na hora</h3>
+                <p>
+                  Cada convidado leva a foto impressa como lembrança — e você
+                  guarda os registros de um dos dias mais felizes da sua vida.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      {/* Seção Contato */}
-      <section id="contato" className="py-20 bg-white text-black">
-        <div className="container mx-auto text-center">
-          <h2 className="text-4xl mb-6 text-laranja">Contato</h2>
+        {/* Galeria completa existente, com lightbox */}
+        <section id="galeria">
+          <GaleriaMasonry midias={fotosLocais} />
+        </section>
 
-          <form onSubmit={handleSubmitForm} className="max-w-2xl mx-auto mt-8">
-            {/* Nome + Email */}
-            <div className="row mb-4">
-              <div className="col">
-                <label htmlFor="nome" className="block text-left">Nome</label>
+        {/* Sobre */}
+        <section className="sobre" id="sobre">
+          <div className="container sobre-grid">
+            <div className="sobre-logo">
+              <img
+                src="/logo-fotcabine-completa.jpg"
+                alt="Logo completa da Fot Cabine"
+              />
+            </div>
+            <div>
+              <h2>
+                Prazer, somos a <span className="laranja">Família Teixeira</span>
+              </h2>
+              <p>
+                Felipe, Isis, Miguel, Nicolas e Vinicius. Começamos em{' '}
+                <b>2014</b>, com uma única cabine de fotos e muita vontade de
+                aprender. Hoje são <b>9 equipamentos</b> — e os filhos já
+                executam eventos sozinhos, levando o legado adiante.
+              </p>
+              <p>
+                Em cada festa, a gente entra no tema com você: equipamento
+                personalizado, equipe que anima os convidados e o compromisso de
+                sempre — <b>nunca deixamos de cumprir nossos contratos</b>.
+              </p>
+              <p>Porque no fim, não é só uma foto. É a lembrança que fica.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Orçamento */}
+        <section className="orcamento" id="orcamento">
+          <div className="container">
+            <h2>
+              Peça seu <span className="laranja">orçamento</span>
+            </h2>
+            <p className="sub">
+              Preencha rapidinho: ao enviar, o WhatsApp abre com a mensagem pronta
+              e a gente já conversa sabendo os dados da sua festa.
+            </p>
+
+            <form onSubmit={handleSubmitForm}>
+              <div className="campo">
+                <label htmlFor="nome">Seu nome *</label>
                 <input
-                  type="text"
                   id="nome"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
-                  placeholder="Seu nome"
+                  type="text"
+                  placeholder="Como podemos te chamar?"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
                   required
                 />
               </div>
-              <div className="col">
-                <label htmlFor="email" className="block text-left">E-mail</label>
+              <div className="campo">
+                <label htmlFor="data_evento">Data do evento *</label>
                 <input
-                  type="email"
-                  id="email"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
-                  placeholder="Seu e-mail"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Telefone + Local + Data */}
-            <div className="row mb-4">
-              <div className="col">
-                <label htmlFor="telefone" className="block text-left">Telefone</label>
-                <input
-                  type="text"
-                  id="telefone"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
-                  placeholder="Seu telefone"
-                  value={telefone}
-                  onChange={(e) => setTelefone(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="col">
-                <label htmlFor="local_evento" className="block text-left">Local do evento</label>
-                <input
-                  type="text"
-                  id="local_evento"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
-                  placeholder="Local do evento"
-                  value={localEvento}
-                  onChange={(e) => setLocalEvento(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="col">
-                <label htmlFor="data_evento" className="block text-left">Data do evento</label>
-                <input
-                  type="date"
                   id="data_evento"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
+                  type="date"
                   value={dataEvento}
                   onChange={(e) => setDataEvento(e.target.value)}
                   required
                 />
               </div>
-            </div>
-
-            {/* Equipamento + Tipo de Evento + Convidados */}
-            <div className="row mb-4">
-              <div className="col">
-                <label htmlFor="equipamento" className="block text-left">Equipamento Desejado</label>
-                <select
-                  id="equipamento"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
-                  value={equipamento}
-                  onChange={(e) => setEquipamento(e.target.value)}
+              <div className="campo">
+                <label htmlFor="local_evento">Local do evento (salão e bairro) *</label>
+                <input
+                  id="local_evento"
+                  type="text"
+                  placeholder="Ex.: nome do salão e bairro"
+                  value={localEvento}
+                  onChange={(e) => setLocalEvento(e.target.value)}
                   required
-                >
-                  <option value="">Selecione um equipamento</option>
-                  <option value="Cabine de Fotos">Cabine de Fotos</option>
-                  <option value="Tótem Retrô">Tótem Retrô</option>
-                  <option value="Espelho Mágico">Espelho Mágico</option>
-                  <option value="Plataforma 360">Plataforma 360</option>
-                  <option value="VídeoBook">VídeoBook</option>
-                  <option value="GuestBook">GuestBook</option>
-                  <option value="Tótem 32">Tótem 32"</option>
-                  <option value="Cabine Vogue">Cabine Vogue</option>
-                  <option value="MobileBooth">MobileBooth</option>
-                </select>
+                />
               </div>
-
-              <div className="col">
-                <label htmlFor="tipo_evento" className="block text-left">Tipo de evento</label>
+              <div className="campo">
+                <label htmlFor="tipo_evento">Tipo de evento *</label>
                 <select
                   id="tipo_evento"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
                   value={tipoEvento}
                   onChange={(e) => setTipoEvento(e.target.value)}
                   required
                 >
-                  <option value="">Selecione o tipo de evento</option>
+                  <option value="">Selecione…</option>
                   <option value="Casamento">Casamento</option>
                   <option value="15 anos">15 anos</option>
                   <option value="Formatura">Formatura</option>
-                  <option value="Corporativo">Corporativo</option>
+                  <option value="Confraternização">Confraternização</option>
+                  <option value="Aniversário">Aniversário</option>
                   <option value="Outros">Outros</option>
                 </select>
               </div>
-
-              <div className="col">
-                <label htmlFor="numero_convidados" className="block text-left">Número de convidados</label>
+              <div className="campo">
+                <label htmlFor="numero_convidados">Número de convidados *</label>
                 <input
-                  type="number"
                   id="numero_convidados"
-                  className="w-full p-2 mt-2 border border-gray-300 rounded"
-                  placeholder="Número de convidados"
+                  type="number"
+                  min="1"
+                  inputMode="numeric"
+                  placeholder="Ex.: 150"
                   value={numeroConvidados}
                   onChange={(e) => setNumeroConvidados(e.target.value)}
                   required
                 />
               </div>
-            </div>
-
-            {/* Mensagem */}
-            <div className="mb-4">
-              <label htmlFor="mensagem" className="block text-left">Digite sua mensagem aqui</label>
-              <textarea
-                id="mensagem"
-                className="w-full p-2 mt-2 border border-gray-300 rounded"
-                placeholder="Sua mensagem"
-                value={mensagem}
-                onChange={(e) => setMensagem(e.target.value)}
-                required
-              />
-            </div>
-
-            {/* Botão de envio */}
-            <button
-              type="submit"
-              className="bg-laranja text-white px-6 py-2 rounded font-bold hover:opacity-90 transition-opacity"
-            >
-              Enviar
-            </button>
-          </form>
-        </div>
-      </section>
-        
-      {/* Rodapé */}
-      <footer className="bg-slate-900 py-4">
-        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center px-4 gap-y-4">
-          {/* Redes sociais */}
-          <div className="social-links flex items-center">
-            <a
-              href="https://www.facebook.com/fotcabine"
-              className="mx-3 text-white hover:text-orange-400"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="fab fa-facebook-square"></i> Facebook
-            </a>
-            <a
-              href="https://www.instagram.com/fotcabine/"
-              className="mx-3 text-white hover:text-orange-400"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="fab fa-instagram"></i> Instagram
-            </a>
-            <a
-              href="https://wa.me/5521992801818?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%21"
-              className="mx-3 text-white hover:text-orange-400"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="fab fa-whatsapp"></i> WhatsApp
-            </a>
+              <div className="campo">
+                <label htmlFor="equipamento">Equipamento que mais agradou *</label>
+                <select
+                  id="equipamento"
+                  value={equipamento}
+                  onChange={(e) => setEquipamento(e.target.value)}
+                  required
+                >
+                  <option value="">Selecione…</option>
+                  {EQUIPAMENTOS.map((eq) => (
+                    <option key={eq.nome} value={eq.nome}>
+                      {eq.nome}
+                    </option>
+                  ))}
+                  <option value="Ainda não sei, quero ajuda para escolher">
+                    Ainda não sei, quero ajuda para escolher
+                  </option>
+                </select>
+              </div>
+              <div className="campo largo">
+                <label htmlFor="mensagem">Mensagem (opcional)</label>
+                <textarea
+                  id="mensagem"
+                  rows="3"
+                  placeholder="Conta pra gente como você imagina sua festa…"
+                  value={mensagem}
+                  onChange={(e) => setMensagem(e.target.value)}
+                />
+              </div>
+              <button type="submit" className="btn btn-whats btn-enviar">
+                Enviar pelo WhatsApp
+              </button>
+              <p className="form-nota">
+                Ao enviar, você é direcionado ao nosso WhatsApp com a mensagem já
+                preenchida. É só apertar “enviar” por lá.
+              </p>
+            </form>
           </div>
+        </section>
+      </main>
 
-          {/* Direitos autorais */}
-          <div className="copyright text-white text-sm">
-            <p className="m-0">&copy; 2026 Fotocabine. Todos os direitos reservados.</p>
+      {/* Rodapé */}
+      <footer>
+        <div className="container rodape">
+          <img
+            src="/logo-fotcabine-completa.jpg"
+            alt="Logo completa da Fot Cabine"
+          />
+          <div>
+            <p>
+              <a
+                href="https://www.instagram.com/fotcabine/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram @fotcabine
+              </a>
+            </p>
+            <p>
+              WhatsApp:{' '}
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                (21) 99280-1818
+              </a>
+            </p>
+            <p>© 2026 Fot Cabine. Todos os direitos reservados.</p>
           </div>
         </div>
       </footer>
 
-      {/* Botão Flutuante do WhatsApp */}
+      {/* Botão flutuante do WhatsApp */}
       <a
-        href="https://wa.me/5521992801818?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%21"
-        className="whatsapp-button"
+        href={WHATSAPP_URL}
+        className="whats-flutuante"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chamar a Fot Cabine no WhatsApp"
       >
-        <i className="fab fa-whatsapp"></i>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 28l6.6-1.4c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.7.7-3.1-.2-.3a9.5 9.5 0 0 1-1.4-5C7.3 10.2 11.2 6.3 16 6.3s8.7 3.9 8.7 8.7-3.9 9.6-8.7 9.6zm4.8-7.1c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.9 7.9 0 0 1-3.9-3.4c-.3-.5.3-.5.8-1.6a.6.6 0 0 0 0-.6l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.2 3.9a13.6 13.6 0 0 0 5.3 4.7c2 .9 2.4.9 3.2.8.5-.1 1.6-.7 1.8-1.3.2-.7.2-1.2.1-1.3 0-.1-.2-.2-.5-.3z" />
+        </svg>
       </a>
     </React.Fragment>
   );
