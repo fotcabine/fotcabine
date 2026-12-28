@@ -19,7 +19,7 @@ const EQUIPAMENTOS = [
     ideal: 'Ideal para casamentos',
   },
   {
-    nome: 'Mega Totem',
+    nome: 'Totem Identità (Mega Totem)',
     foto: '/imagens/mega-totem.jpg',
     texto:
       'Totem grandão e totalmente personalizado com a identidade da sua festa ou da sua empresa.',
@@ -68,17 +68,18 @@ const EQUIPAMENTOS = [
   },
 ];
 
-// Slideshow do hero: fotos reais da galeria, vários equipamentos e festas
-// (não só a Plataforma 360), na ordem em que aparecem.
+// Slideshow do hero: uma foto de cada um dos 9 equipamentos oficiais,
+// sem repetir equipamento nem foto, na ordem dos cartões abaixo.
 const HERO_SLIDES = [
   { foto: '/imagens/foto11.jpg', alt: 'Cabine de Fotos da Fot Cabine com cortina vermelha em festa real' },
-  { foto: '/imagens/foto34.jpg', alt: 'Noivos sorrindo com as fotos impressas da Fot Cabine' },
-  { foto: '/imagens/foto50.jpg', alt: 'Espelho Mágico da Fot Cabine com tapete vermelho' },
-  { foto: '/imagens/hero.jpg', alt: 'Noiva se divertindo na Plataforma 360 da Fot Cabine' },
-  { foto: '/imagens/foto30.jpg', alt: 'Mão segurando fotos impressas na hora pela Fot Cabine' },
   { foto: '/imagens/foto32.jpg', alt: 'Totem Retrô de madeira da Fot Cabine em festa real' },
-  { foto: '/imagens/foto60.jpg', alt: 'Noivos se beijando junto ao Totem Retrô da Fot Cabine' },
+  { foto: '/imagens/hero-mega-totem.jpg', alt: 'Totem Identità (Mega Totem) da Fot Cabine em festa real' },
+  { foto: '/imagens/galeria-ring-light-1.jpg', alt: 'Totem Ring Light da Fot Cabine sendo usado pelos convidados' },
+  { foto: '/imagens/hero-cabine-vogue.jpg', alt: 'Cabine Vogue da Fot Cabine com capa de revista de 15 anos' },
+  { foto: '/imagens/hero-mobile.jpg', alt: 'Mobile com fotos e mensagens da Fot Cabine circulando pela festa' },
   { foto: '/imagens/foto61.jpg', alt: 'Convidada gravando mensagem no VideoBook da Fot Cabine' },
+  { foto: '/imagens/hero.jpg', alt: 'Noiva se divertindo na Plataforma 360 da Fot Cabine' },
+  { foto: '/imagens/foto50.jpg', alt: 'Espelho Mágico da Fot Cabine com tapete vermelho' },
 ];
 
 const WHATSAPP_URL =
@@ -156,7 +157,9 @@ function App() {
     if (secao) secao.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Galeria completa: foto10.jpg a foto65.jpg (56 fotos)
+  // Galeria completa: foto10.jpg a foto65.jpg (56 fotos), mais as fotos
+  // do Mega Totem (Identità), do Mobile e do Totem Ring Light,
+  // espalhadas pela grade.
   const fotosLocais = [];
   for (let i = 10; i <= 65; i++) {
     fotosLocais.push({
@@ -166,6 +169,18 @@ function App() {
       tipo: 'foto',
     });
   }
+  const fotosNovasGaleria = [
+    { id: 101, url: '/imagens/galeria-mega-totem-1.jpg', titulo: 'Totem Identità (Mega Totem) da Fot Cabine' },
+    { id: 102, url: '/imagens/galeria-mobile-1.jpg', titulo: 'Mobile com fotos e mensagens da Fot Cabine' },
+    { id: 103, url: '/imagens/galeria-ring-light-1.jpg', titulo: 'Totem Ring Light da Fot Cabine' },
+    { id: 104, url: '/imagens/galeria-mega-totem-2.jpg', titulo: 'Totem Identità (Mega Totem) da Fot Cabine' },
+    { id: 105, url: '/imagens/galeria-mobile-2.jpg', titulo: 'Mobile com fotos e mensagens da Fot Cabine' },
+    { id: 106, url: '/imagens/galeria-ring-light-2.jpg', titulo: 'Fotos impressas do Totem Ring Light da Fot Cabine' },
+    { id: 107, url: '/imagens/galeria-mega-totem-3.jpg', titulo: 'Totem Identità (Mega Totem) da Fot Cabine' },
+  ];
+  fotosNovasGaleria.forEach((foto, i) => {
+    fotosLocais.splice(4 + i * 8, 0, { ...foto, tipo: 'foto' });
+  });
 
   return (
     <React.Fragment>
@@ -358,7 +373,7 @@ function App() {
                 Prazer, somos a <span className="laranja">Família Teixeira</span>
               </h2>
               <p>
-                Felipe, Isis, Miguel, Nicolas e Vinicius. Começamos em{' '}
+                Felipe, Isis, Miguel, Nicolas, Vinicius e Alice. Começamos em{' '}
                 <b>2014</b>, com uma única cabine de fotos e muita vontade de
                 aprender. Hoje são <b>9 equipamentos</b> — e os filhos já
                 executam eventos sozinhos, levando o legado adiante.
